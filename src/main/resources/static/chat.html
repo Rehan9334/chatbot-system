@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot - Multi Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            background: #121212;
+            color: #f5f5f5;
+        }
+
+        /* Sidebar */
+        #sidebar {
+            width: 230px;
+            border-right: 1px solid #333;
+            padding: 10px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            background: #1e1e1e;
+        }
+
+        #sidebar h2 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #f5f5f5;
+        }
+
+        #chat-list {
+            flex: 1;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .chat-item {
+            padding: 6px 8px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            border: 1px solid #333;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #252525;
+        }
+
+        .chat-item.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .chat-title {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-right: 6px;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover {
+            color: #ff6666;
+        }
+
+        #new-chat-btn {
+            margin-top: 8px;
+            padding: 6px 8px;
+            font-size: 13px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #new-chat-btn:hover {
+            background: #0062cc;
+        }
+
+        /* Main chat area */
+        #main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #chat-header {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1b1b1b;
+        }
+
+        #chat-header-left {
+            font-weight: bold;
+        }
+
+        #chat-header-right {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        #chat-header-right button,
+        #chat-header-right a {
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #444;
+            background: #252525;
+            color: #f5f5f5;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #chat-header-right button:hover,
+        #chat-header-right a:hover {
+            background: #333;
+        }
+
+        #chat-window {
+            flex: 1;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            background: #181818;
+        }
+
+        .msg-row {
+            margin-bottom: 8px;
+        }
+
+        .msg-you {
+            text-align: right;
+        }
+
+        .msg-bot {
+            text-align: left;
+        }
+
+        .bubble {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 12px;
+            max-width: 70%;
+            font-size: 13px;
+        }
+
+        .bubble-you {
+            background: #007bff;
+            color: white;
+        }
+
+        .bubble-bot {
+            background: #333;
+            color: #f5f5f5;
+        }
+
+        #typing {
+            padding: 4px 10px;
+            font-size: 11px;
+            color: #b0b0b0;
+            display: none;
+        }
+
+        #input-area {
+            padding: 8px;
+            border-top: 1px solid #333;
+            display: flex;
+            gap: 6px;
+            background: #1b1b1b;
+        }
+
+        #userMessage {
+            flex: 1;
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #333;
+            background: #252525;
+            color: #f5f5f5;
+        }
+
+        #send-btn {
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: none;
+            background: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+
+        #send-btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div id="sidebar">
+    <h2>Chats</h2>
+    <button id="new-chat-btn" onclick="createNewChat()">+ New Chat</button>
+    <div id="chat-list"></div>
+</div>
+
+<div id="main">
+    <div id="chat-header">
+        <div id="chat-header-left">
+            Chatbot — <span id="current-session-label">No chat selected</span>
+        </div>
+        <div id="chat-header-right">
+            <button onclick="exportCurrentChat()">Export PDF</button>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div id="chat-window"></div>
+    <div id="typing">Bot is typing...</div>
+
+    <div id="input-area">
+        <input type="text" id="userMessage"
+               placeholder="Type your message..."
+               onkeydown="if(event.key==='Enter'){sendMessage();}">
+        <button id="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script src="chat.js"></script>
+</body>
+</html>
